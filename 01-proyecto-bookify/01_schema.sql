@@ -1,14 +1,14 @@
-CREATE SCHEMA IF NOT EXISTS bookify;
-SET search_path TO bookify, public;
+CREATE SCHEMA IF NOT EXISTS public;
+SET search_path TO public;
 
 -- 2. Eliminar tablas previas en orden inverso a sus dependencias
-DROP TABLE IF EXISTS detalles_pedido;
-DROP TABLE IF EXISTS pedidos;
-DROP TABLE IF EXISTS clientes;
-DROP TABLE IF EXISTS libros_autores;
-DROP TABLE IF EXISTS libros;
-DROP TABLE IF EXISTS autores;
-DROP TABLE IF EXISTS categorias;
+DROP TABLE IF EXISTS detalles_pedido CASCADE;
+DROP TABLE IF EXISTS pedidos CASCADE;
+DROP TABLE IF EXISTS clientes CASCADE;
+DROP TABLE IF EXISTS libros_autores CASCADE;
+DROP TABLE IF EXISTS libros CASCADE;
+DROP TABLE IF EXISTS autores CASCADE;
+DROP TABLE IF EXISTS categorias CASCADE;
 
 
 
