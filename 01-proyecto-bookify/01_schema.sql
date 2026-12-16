@@ -1,7 +1,19 @@
+-- ============================================================================
+-- BOOKIFY - ESQUEMA DE BASE DE DATOS (PostgreSQL)
+-- ============================================================================
+
+-- ----------------------------------------------------------------------------
+-- 1. CONFIGURACIÓN DEL ESQUEMA
+-- ----------------------------------------------------------------------------
+
 CREATE SCHEMA IF NOT EXISTS public;
 SET search_path TO public;
 
--- 2. Eliminar tablas previas en orden inverso a sus dependencias
+
+-- ----------------------------------------------------------------------------
+-- 2. ELIMINACIÓN DE TABLAS PREVIAS (orden inverso a sus dependencias)
+-- ----------------------------------------------------------------------------
+
 DROP TABLE IF EXISTS detalles_pedido CASCADE;
 DROP TABLE IF EXISTS pedidos CASCADE;
 DROP TABLE IF EXISTS clientes CASCADE;
@@ -11,7 +23,11 @@ DROP TABLE IF EXISTS autores CASCADE;
 DROP TABLE IF EXISTS categorias CASCADE;
 
 
+-- ----------------------------------------------------------------------------
+-- 3. CREACIÓN DE TABLAS
+-- ----------------------------------------------------------------------------
 
+-- Categorías
 CREATE TABLE categorias (
     id SERIAL PRIMARY KEY,
     nombre VARCHAR(50) NOT NULL UNIQUE,
@@ -20,6 +36,7 @@ CREATE TABLE categorias (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+-- Autores
 CREATE TABLE autores (
     id SERIAL PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
@@ -32,6 +49,7 @@ CREATE TABLE autores (
     CONSTRAINT uq_autores UNIQUE (nombre, apellidos, fecha_nacimiento)
 );
 
+-- Libros
 CREATE TABLE libros (
     id SERIAL PRIMARY KEY,
     titulo VARCHAR(200) NOT NULL,
@@ -45,6 +63,7 @@ CREATE TABLE libros (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+-- Relación libros-autores (N:M)
 CREATE TABLE libros_autores (
     libro_id INTEGER NOT NULL REFERENCES libros(id) ON DELETE CASCADE,
     autor_id INTEGER NOT NULL REFERENCES autores(id) ON DELETE CASCADE,
@@ -53,6 +72,7 @@ CREATE TABLE libros_autores (
     PRIMARY KEY (libro_id, autor_id)
 );
 
+-- Clientes
 CREATE TABLE clientes (
     id SERIAL PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
@@ -68,7 +88,7 @@ CREATE TABLE clientes (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- F) Pedidos
+-- Pedidos
 CREATE TABLE pedidos (
     id SERIAL PRIMARY KEY,
     numero_pedido VARCHAR(20) UNIQUE,
@@ -90,7 +110,7 @@ CREATE TABLE pedidos (
     CONSTRAINT chk_estado_valido CHECK (estado IN ('pendiente', 'confirmado', 'procesando', 'enviado', 'entregado', 'cancelado'))
 );
 
--- G) Detalles de pedido
+-- Detalles de pedido
 CREATE TABLE detalles_pedido (
     id SERIAL PRIMARY KEY,
     pedido_id INTEGER NOT NULL REFERENCES pedidos(id) ON DELETE CASCADE,
@@ -102,5 +122,3 @@ CREATE TABLE detalles_pedido (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT uq_pedido_libro UNIQUE (pedido_id, libro_id)
 );
-
-
