@@ -16,7 +16,7 @@ sql-postgresql-proyectos/
     ├── README.md
     ├── 01_schema.sql
     ├── 02_consultas.sql
-    └── 03_modificacion_y_transacciones.sql
+    └── 03_dml_y_transacciones.sql
 ```
 
 ## Stack tecnológico
