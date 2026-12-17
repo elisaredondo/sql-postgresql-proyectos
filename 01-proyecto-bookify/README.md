@@ -12,7 +12,7 @@ Implementación paso a paso de la base de datos de una tienda de libros online (
 
 - [x] Diseño del esquema relacional y restricciones (`01_schema.sql`)
 - [x] Consultas, agrupaciones, `JOIN` y operadores de conjuntos (`02_consultas.sql`)
-- [x] Manipulación de datos (`UPDATE`, `DELETE`, `TRUNCATE`, `RETURNING`) y transacciones (`03_modificacion_y_transacciones.sql`)
+- [x] Manipulación de datos (`UPDATE`, `DELETE`, `TRUNCATE`, `RETURNING`) y transacciones (`03_dml_y_transacciones.sql`)
 - [ ] Operaciones con fechas/horas y almacenamiento de archivos
 - [ ] Subconsultas, CTEs (`WITH`) y expresiones `CASE`
 - [ ] Optimización mediante índices (B-Tree, Hash, GIN y búsqueda de texto)
