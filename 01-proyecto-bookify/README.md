@@ -6,7 +6,7 @@ Implementación paso a paso de la base de datos de una tienda de libros online (
 
 - **`01_schema.sql`**: Creación de tablas, claves primarias y foráneas, reglas de integridad referencial (`ON DELETE CASCADE`, `SET NULL`, `RESTRICT`) y restricciones (`UNIQUE`, `CHECK` con expresiones regulares).
 - **`02_consultas.sql`**: Consultas de práctica con filtros, funciones de texto, agregaciones (`GROUP BY`, `HAVING`), combinaciones de tablas (`JOIN`, `LEFT JOIN`) y operadores de conjuntos (`UNION`, `UNION ALL`, `EXCEPT`).
-- **`03_modificacion_y_transacciones.sql`**: Respaldo de tablas, actualizaciones y borrados avanzados (`UPDATE ... FROM`, `DELETE ... USING`, `RETURNING`), normalización de texto, `TRUNCATE` (comentado por seguridad) y transacciones atómicas (`BEGIN`, `SAVEPOINT`, `COMMIT` y `ROLLBACK`).
+- **`03_dml_y_transacciones.sql`**: Respaldo de tablas, actualizaciones y borrados avanzados (`UPDATE ... FROM`, `DELETE ... USING`, `RETURNING`), normalización de texto, `TRUNCATE` (comentado por seguridad) y transacciones atómicas (`BEGIN`, `SAVEPOINT`, `COMMIT` y `ROLLBACK`).
 
 ## Hoja de ruta del proyecto
 
