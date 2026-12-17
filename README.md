@@ -4,7 +4,7 @@ Repositorio enfocado en el modelado de datos, consultas en PostgreSQL, optimizac
 
 ## Proyectos
 
-- **[01 · Bookify (`01-proyecto-bookify/`)](./01-proyecto-bookify/)**: Diseño e implementación de la base de datos relacional para una librería online en PostgreSQL (esquema, consultas, subconsultas/CTEs, índices, vistas, triggers, acceso desde Python y consultas en lenguaje natural con IA).
+- **01 · Bookify** (`01-proyecto-bookify/`): Diseño e implementación de la base de datos relacional para una librería online en PostgreSQL (esquema, consultas, modificación de datos y transacciones, subconsultas/CTEs, índices, vistas, triggers, acceso desde Python y consultas en lenguaje natural con IA).
 
 ## Estructura del repositorio
 
@@ -15,7 +15,8 @@ sql-postgresql-proyectos/
 └── 01-proyecto-bookify/
     ├── README.md
     ├── 01_schema.sql
-    └── 02_consultas.sql
+    ├── 02_consultas.sql
+    └── 03_modificacion_y_transacciones.sql
 ```
 
 ## Stack tecnológico
