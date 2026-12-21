@@ -144,13 +144,11 @@ erDiagram
 ```text
 centro-mascotas/
 ├── README.md
-├── 01_schema.sql
-└── docs/
-    └── diagrama_er.png
+└── 01_schema.sql
 ```
 
 - [x] `01_schema.sql` — Esquema DDL ejecutable con las 14 tablas, restricciones e índices únicos parciales
-- [x] `docs/diagrama_er.png` — Diagrama ER exportado desde pgAdmin 4
+- [x] Diagrama ER en Mermaid integrado en el README
 - [ ] `02_seed.sql` — Datos de prueba realistas (mascotas mestizas, stock por centro, citas y tickets mixtos)
 - [ ] `03_queries.sql` — Consultas de negocio sobre stock, disponibilidad de citas y facturación
 - [ ] Posibles mejoras futuras: FK compuesta `(raza_id, especie_id)` en `mascotas`, FK `(centro_id, tipo_servicio_id)` en `citas`, vistas de facturación y trigger de descuento de stock
@@ -162,3 +160,4 @@ Crea una base de datos vacía llamada `centro_mascotas` y ejecuta `01_schema.sql
 ```bash
 psql -d centro_mascotas -f 01_schema.sql
 ```
+
