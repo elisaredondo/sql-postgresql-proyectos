@@ -20,11 +20,6 @@ El borrador inicial separaba los artículos en tablas distintas (`piensos`, `col
 
 ## Diagrama entidad-relación
 
-![Diagrama entidad-relación de Centro de Mascotas generado en pgAdmin 4](docs/diagrama_er.png)
-
-<details>
-<summary>Ver versión editable en Mermaid</summary>
-
 ```mermaid
 erDiagram
     ciudades ||--o{ centros : "ubica"
@@ -142,7 +137,7 @@ erDiagram
         numeric precio_unitario
     }
 ```
-</details>
+
 
 ## Estructura y estado actual
 
