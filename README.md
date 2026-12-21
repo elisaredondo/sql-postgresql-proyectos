@@ -25,4 +25,4 @@ Base de datos relacional para una librería online (`categorias`, `autores`, `li
 
 ## Contexto
 
-Apuntes propios, código comentado y consultas practicadas de forma incremental a partir del caso práctico de *Aprende SQL y Bases de Datos desde Cero con PostgreSQL y MySQL* (Udemy).
+Apuntes propios, código comentado y consultas practicadas de forma incremental a partir del caso práctico de *Aprende SQL y Bases de Datos desde Cero con PostgreSQL y MySQL* (Udemy). Se ha utilizado IA únicamente como apoyo de edición para revisar formato Markdown, erratas y legibilidad de las anotaciones.
