@@ -8,16 +8,16 @@ El objetivo es modelar varios centros repartidos en distintas ciudades, con stoc
 
 El borrador inicial separaba los artículos en tablas distintas (`piensos`, `collares`, `cepillos`), los servicios en tablas espejo (`veterinarios`, `peluquerias`) y las citas en dos tablas (disponibles y agendadas). Al normalizar el modelo, el esquema quedó en **14 tablas** sin duplicidades y preparado para incorporar nuevas especies, tipos de producto, servicios o centros añadiendo filas en lugar de modificar la estructura.
 
+
 ## Decisiones de diseño clave
 
-- **Catálogo unificado y stock por centro:** `tipo_producto` agrupa las categorías ampliables y `productos` centraliza todos los artículos en una única tabla (`especie_id` opcional si sirve para varias especies). La tabla puente `stock_productos` controla la cantidad disponible de cada producto en cada centro sin crear una tabla por tienda.
-- **Mascotas mestizas admitidas:** `raza_id` es opcional (`NULL`) en `mascotas`, manteniendo `especie_id` obligatoria para no perder nunca la especie del animal.
-- **Edad sin desfase temporal:** se almacena `fecha_nacimiento` con la restricción `fecha_nacimiento <= CURRENT_DATE`, calculando la edad al vuelo en consulta con `AGE(fecha_nacimiento)`.
-- **Tarifas configurables por centro:** `centro_servicios.precio` es opcional; si es `NULL`, se aplica `tipo_servicio.precio_base`.
-- **Agenda sin solapamientos:** el estado de `citas` está acotado (`disponible`, `agendada`, `completada`, `cancelada`) y el índice único parcial `uq_citas_activas` impide dos citas no canceladas a la misma hora para el mismo centro y servicio.
-- **Recibos mixtos e integridad de líneas:** `tickets` (cabecera) y `detalle_ticket` (líneas) permiten facturar productos y citas juntos. Cada línea guarda `precio_unitario` para conservar el importe histórico, exige tener **solo** `producto_id` o **solo** `cita_id` (`CHECK ((producto_id IS NULL) <> (cita_id IS NULL))`), fuerza `cantidad = 1` cuando es una cita, marca `cita_id` como `UNIQUE` para no cobrarla dos veces e incluye el índice único parcial `uq_detalle_ticket_producto` para evitar líneas duplicadas del mismo producto en un ticket.
-- **Integridad al borrar:** se usa `ON DELETE CASCADE` únicamente en las tablas puente sin historial (`stock_productos`, `centro_servicios`) y en `detalle_ticket.ticket_id`; en el resto aplica el comportamiento por defecto de PostgreSQL para proteger el histórico.
-
+- **Catálogo unificado y stock por centro:** todos los artículos comparten la tabla `productos` y se agrupan mediante `tipo_producto` (con `especie_id` opcional para productos multiespecie). El inventario de cada tienda se controla desde `stock_productos`, sin duplicar tablas.
+- **Mascotas mestizas:** en `mascotas`, `raza_id` es opcional (`NULL`), pero `especie_id` es siempre obligatoria.
+- **Edad sin desfase:** en lugar de guardar la edad fija, se almacena `fecha_nacimiento` (impidiendo fechas futuras) y se calcula la edad al consultar.
+- **Tarifas por centro:** si `centro_servicios.precio` es `NULL`, se aplica automáticamente `tipo_servicio.precio_base`.
+- **Citas sin solapamientos:** los estados están acotados (`disponible`, `agendada`, `completada`, `cancelada`) y un índice único parcial evita dos citas no canceladas a la misma hora para el mismo centro y servicio.
+- **Tickets mixtos:** `tickets` y `detalle_ticket` permiten juntar productos y citas en una misma compra guardando el `precio_unitario` de ese momento. Las restricciones impiden que una línea mezcle producto y cita a la vez, fijan `cantidad = 1` para los servicios y evitan facturar dos veces la misma cita o repetir el mismo producto en líneas distintas del mismo ticket.
+- **Borrado seguro:** `ON DELETE CASCADE` se usa solo en `stock_productos`, `centro_servicios` y `detalle_ticket.ticket_id`. En el resto de tablas se deja el comportamiento por defecto de PostgreSQL para proteger el histórico.
 ## Diagrama entidad-relación
 
 ```mermaid
