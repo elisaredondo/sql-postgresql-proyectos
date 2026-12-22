@@ -201,5 +201,8 @@ psql -d centro_mascotas_v2 -f v2/01_schema.sql
 # Próximamente:
 # psql -d centro_mascotas_v2 -f v2/02_seed.sql
 ```
+## Uso de IA
+
+Se ha utilizado IA como apoyo para generar los datos ficticios de prueba (`02_seed.sql`), revisar el formato Markdown, corregir erratas y validar el diseño y las consultas.
 
 Para probar la versión anterior por separado, usa una base de datos distinta (`centro_mascotas`) siguiendo las instrucciones de [`v1/README.md`](v1/README.md).
