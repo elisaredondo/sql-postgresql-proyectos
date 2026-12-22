@@ -33,3 +33,10 @@ Caso práctico de una librería online desarrollado en *Aprende SQL y Bases de D
 - **Motor y entorno:** PostgreSQL, pgAdmin 4, CLI (`psql`)
 - **Lenguajes y librerías:** SQL, PL/pgSQL, Python (`psycopg` 3)
 - **Control de versiones:** Git, GitHub
+
+## Contexto
+
+- **Proyectos propios:** Diseños desarrollados a partir de requisitos de negocio (modelado E-R, normalización y scripts ejecutables).
+- **Apuntes del curso:** Código comentado y consultas practicadas de forma incremental a partir de *Aprende SQL y Bases de Datos desde Cero con PostgreSQL y MySQL* (Udemy).
+
+*Se ha utilizado IA como apoyo de revisión (formato Markdown, erratas, legibilidad y validación del diseño).*
