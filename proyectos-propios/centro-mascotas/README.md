@@ -144,18 +144,28 @@ erDiagram
 ```text
 centro-mascotas/
 ├── README.md
-└── 01_schema.sql
+├── 01_schema.sql
+└── 02_seed.sql
 ```
 
 - [x] `01_schema.sql` — Esquema DDL ejecutable con las 14 tablas, restricciones e índices únicos parciales
 - [x] Diagrama ER en Mermaid integrado en el README
-- [ ] `02_seed.sql` — Datos de prueba realistas (mascotas mestizas, stock por centro, citas y tickets mixtos)
+- [x] `02_seed.sql` — Datos de prueba realistas (mascotas mestizas, stock por centro, citas y tickets mixtos) y pruebas comentadas de restricciones
 - [ ] `03_queries.sql` — Consultas de negocio sobre stock, disponibilidad de citas y facturación
 - [ ] Posibles mejoras futuras: FK compuesta `(raza_id, especie_id)` en `mascotas`, FK `(centro_id, tipo_servicio_id)` en `citas`, vistas de facturación y trigger de descuento de stock
 
 ## Cómo ejecutarlo
 
-Crea una base de datos vacía llamada `centro_mascotas` y ejecuta `01_schema.sql` desde el Query Tool de pgAdmin 4 o con `psql`:
+Crea una base de datos vacía llamada `centro_mascotas` y ejecuta los scripts en orden desde el Query Tool de pgAdmin 4 o con `psql`:
+
+```bash
+psql -d centro_mascotas -f 01_schema.sql
+psql -d centro_mascotas -f 02_seed.sql
+```
+
+## Uso de IA
+
+Se ha utilizado IA como apoyo para generar los datos ficticios de prueba (`02_seed.sql`), revisar el formato Markdown, corregir erratas y validar el diseño y las consultas.
 
 ```bash
 psql -d centro_mascotas -f 01_schema.sql
