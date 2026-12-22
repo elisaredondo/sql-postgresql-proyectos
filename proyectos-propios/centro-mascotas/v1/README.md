@@ -153,7 +153,7 @@ centro-mascotas/
 >>>>>>> 9d5f85fafbf225d02a34f72df770b95d862a59b6
 ```
 
-- [x] `v1/01_schema.sql` — Esquema DDL ejecutable con las 14 tablas, restricciones e índices únicos parciales
+- [x] `01_schema.sql` — Esquema DDL ejecutable con las 14 tablas, restricciones e índices únicos parciales
 - [x] Diagrama ER en Mermaid integrado en el README
 - [x] `02_seed.sql` — Datos de prueba realistas (mascotas mestizas, stock por centro, citas y tickets mixtos) y pruebas comentadas de restricciones
 <<<<<<< HEAD
