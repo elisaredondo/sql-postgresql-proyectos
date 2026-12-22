@@ -167,7 +167,3 @@ psql -d centro_mascotas -f 02_seed.sql
 
 Se ha utilizado IA como apoyo para generar los datos ficticios de prueba (`02_seed.sql`), revisar el formato Markdown, corregir erratas y validar el diseño y las consultas.
 
-```bash
-psql -d centro_mascotas -f 01_schema.sql
-```
-
