@@ -12,8 +12,6 @@ El objetivo es modelar varios centros repartidos en distintas ciudades, con stoc
   - incorpora `canal` (`tienda` / `online`) en `tickets`;
   - introduce la matriz origen-destino `tarifas_envio` (coste de transporte **asumido por la tienda**);
   - añade la tabla `envios` para el seguimiento logístico de pedidos online.
-  - - **Origen de envíos online:** en los pedidos con `canal = 'online'`, la ciudad del centro asignado al ticket (`tickets.centro_id` → `centros.ciudad_id`) actúa como `ciudad_origen_id` al cruzar con `tarifas_envio`. La matriz `tarifas_envio` incluye también rutas locales (`ciudad_origen_id = ciudad_destino_id`) para entregas dentro de la misma ciudad.
-- **Criterio de ingresos y margen según estado del envío:** los pedidos con `envios.estado = 'fallido'` no computan como venta neta (reembolsados), pero su `coste_envio` sí cuenta como pérdida logística asumida por la tienda. Los pedidos `'en_tramite'` y `'enviado'` se excluyen del margen realizado o se muestran aparte como ventas en curso.
 
 ## Decisiones de diseño clave
 
@@ -25,6 +23,8 @@ El objetivo es modelar varios centros repartidos en distintas ciudades, con stoc
 - **Tickets mixtos y canal de venta:** `tickets` distingue entre compras en `'tienda'` y `'online'`, y `detalle_ticket` permite juntar productos y citas en una misma compra (impidiendo mezclar ambos en la misma línea, fijando `cantidad = 1` para servicios, exigiendo `coste_unitario` solo en productos y evitando duplicar una cita o un mismo producto en líneas distintas del mismo ticket).
 - **Tarifas de envío como matriz relacional:** en lugar de crear una columna por ciudad, `tarifas_envio` usa clave primaria compuesta `(ciudad_origen_id, ciudad_destino_id)` —el mismo patrón que `stock_productos`— y registra el `coste_envio` que asume la tienda (envío gratuito para el cliente).
 - **Seguimiento de envíos separado:** la tabla `envios` tiene relación opcional 1:1 con `tickets` (`ticket_id UNIQUE`) para evitar columnas `NULL` en compras físicas. Controla el estado (`en_tramite`, `enviado`, `recibido`, `fallido`), guarda una foto del `coste_envio` aplicado y valida la coherencia entre `fecha_envio` y `fecha_entrega` (al consultar en SQL, conviene agregar `coste_envio` sobre `envios` antes de cruzar con `detalle_ticket` para no duplicarlo en pedidos con varios productos).
+- **Origen de envíos online:** en los pedidos con `canal = 'online'`, la ciudad del centro asignado al ticket (`tickets.centro_id` → `centros.ciudad_id`) actúa como `ciudad_origen_id` al cruzar con `tarifas_envio`. La matriz `tarifas_envio` incluye también rutas locales (`ciudad_origen_id = ciudad_destino_id`) para entregas dentro de la misma ciudad.
+- **Criterio de ingresos y margen según estado del envío:** los pedidos con `envios.estado = 'fallido'` no computan como venta neta (reembolsados), pero su `coste_envio` sí cuenta como pérdida logística asumida por la tienda. Los pedidos `'en_tramite'` y `'enviado'` se excluyen del margen realizado o se muestran aparte como ventas en curso.
 - **Borrado seguro:** `ON DELETE CASCADE` se usa solo en `stock_productos`, `centro_servicios`, `detalle_ticket.ticket_id` y `envios.ticket_id`. En el resto de tablas se mantiene el comportamiento por defecto de PostgreSQL para proteger el histórico.
 
 > **Nota de integridad entre tablas:** las reglas de negocio «solo los tickets con `canal = 'online'` generan fila en `envios`» y «los pedidos `online` solo incluyen productos (no citas)» no se expresan con un `CHECK` entre tablas; se garantizan en la carga de datos o mediante triggers.
@@ -183,6 +183,7 @@ centro-mascotas/
 │   └── 03_queries.sql
 └── v2/                ← versión actual (16 tablas)
     ├── 01_schema.sql
+    ├── generar_seed.py
     ├── 02_seed.sql
     └── 03_queries.sql
 ```
@@ -190,21 +191,26 @@ centro-mascotas/
 - [x] `v1/` — Esquema inicial de 14 tablas, datos de prueba y documentación congelada
 - [x] `v2/01_schema.sql` — Esquema DDL de 16 tablas con costes, canales, tarifas de envío y seguimiento logístico
 - [x] Diagrama ER en Mermaid de la V2 integrado en el README
-- [ ] `v2/02_seed.sql` — Datos históricos de 3 años (ventas físicas y online, envíos y tarifas entre ciudades)
+- [x] `v2/generar_seed.py` — Script reproducible en Python (solo librería estándar, `seed = 42`) con patrones de negocio y cambios históricos
+- [x] `v2/02_seed.sql` — Datos históricos de 3 años (ventas físicas y online, citas, envíos y tarifas entre ciudades)
 - [ ] `v2/03_queries.sql` — Consultas de negocio sobre margen, rentabilidad neta por canal/ciudad y tasa de entregas fallidas
 - [ ] Posibles mejoras futuras: FK compuesta `(raza_id, especie_id)` en `mascotas`, FK `(centro_id, tipo_servicio_id)` en `citas`, trigger de validación de canal/envío y descuento de stock
 
 ## Cómo ejecutarlo
 
-Crea una base de datos vacía llamada `centro_mascotas_v2` y ejecuta el esquema desde el Query Tool de pgAdmin 4 o con `psql` (en orden conforme estén listos `02_seed.sql` y `03_queries.sql`):
+Crea una base de datos vacía llamada `centro_mascotas_v2` y ejecuta los archivos en orden desde el Query Tool de pgAdmin 4 o con `psql`:
 
 ```bash
 psql -d centro_mascotas_v2 -f v2/01_schema.sql
+psql -d centro_mascotas_v2 -f v2/02_seed.sql
 # Próximamente:
-# psql -d centro_mascotas_v2 -f v2/02_seed.sql
+# psql -d centro_mascotas_v2 -f v2/03_queries.sql
 ```
-## Uso de IA
 
-Se ha utilizado IA como apoyo para diseñar el script reproducible de datos ficticios (`v2/generate_seed.py`, que genera `v2/02_seed.sql`), revisar el formato Markdown, corregir erratas y validar el diseño y las consultas.
+*(Opcional: si quieres regenerar los datos semilla desde cero con la misma semilla aleatoria, ejecuta `python v2/generar_seed.py` antes de cargar `02_seed.sql`.)*
 
 Para probar la versión anterior por separado, usa una base de datos distinta (`centro_mascotas`) siguiendo las instrucciones de [`v1/README.md`](v1/README.md).
+
+## Uso de IA
+
+Se ha utilizado IA como apoyo para diseñar el script reproducible de datos ficticios (`v2/generar_seed.py`, que genera `v2/02_seed.sql`), revisar el formato Markdown, corregir erratas y validar el diseño y las consultas.
