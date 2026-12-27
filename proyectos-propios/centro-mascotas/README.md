@@ -171,6 +171,13 @@ erDiagram
     }
 ```
 
+## Conexión con Power BI (Análisis visual)
+
+Esta base de datos y las consultas de `v2/03_queries.sql` están planteadas como **fuente de datos y línea base de validación** para el dashboard interactivo del repositorio de Business Intelligence ([`power-bi-proyectos`](<https://github.com/elisaredondo/power-bi-proyectos>)).
+
+- **Fuente directa:** Power BI Desktop se conecta a esta instancia de PostgreSQL (`Import`) para construir un modelo en estrella con tabla de calendario y medidas DAX.
+- **Validación cruzada:** los resultados obtenidos en `v2/03_queries.sql` (evolución mensual, estacionalidad, comparativa de canal, márgenes netos y entregas fallidas) sirven de referencia para comprobar que las medidas DAX coinciden con la lógica SQL.
+
 ## Estructura y estado actual
 
 ```text
@@ -193,7 +200,8 @@ centro-mascotas/
 - [x] Diagrama ER en Mermaid de la V2 integrado en el README
 - [x] `v2/generar_seed.py` — Script reproducible en Python (solo librería estándar, `seed = 42`) con patrones de negocio y cambios históricos
 - [x] `v2/02_seed.sql` — Datos históricos de 3 años (ventas físicas y online, citas, envíos y tarifas entre ciudades)
-- [ ] `v2/03_queries.sql` — Consultas de negocio sobre margen, rentabilidad neta por canal/ciudad y tasa de entregas fallidas
+- [ ] `v2/03_queries.sql` — *En curso*: comprobaciones de integridad y análisis de ventas/estacionalidad; pendiente añadir rentabilidad neta por canal/ciudad y tasa de entregas fallidas
+- [ ] Integración con Power BI — Modelo dimensional, medidas DAX y dashboard en [`power-bi-proyectos`](<URL-de-tu-repo-power-bi>)
 - [ ] Posibles mejoras futuras: FK compuesta `(raza_id, especie_id)` en `mascotas`, FK `(centro_id, tipo_servicio_id)` en `citas`, trigger de validación de canal/envío y descuento de stock
 
 ## Cómo ejecutarlo
@@ -203,7 +211,7 @@ Crea una base de datos vacía llamada `centro_mascotas_v2` y ejecuta los archivo
 ```bash
 psql -d centro_mascotas_v2 -f v2/01_schema.sql
 psql -d centro_mascotas_v2 -f v2/02_seed.sql
-# Próximamente:
+# En desarrollo (ejecutar bloque a bloque o al completarlo):
 # psql -d centro_mascotas_v2 -f v2/03_queries.sql
 ```
 
