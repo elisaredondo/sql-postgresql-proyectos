@@ -12,6 +12,8 @@ El objetivo es modelar varios centros repartidos en distintas ciudades, con stoc
   - incorpora `canal` (`tienda` / `online`) en `tickets`;
   - introduce la matriz origen-destino `tarifas_envio` (coste de transporte **asumido por la tienda**);
   - añade la tabla `envios` para el seguimiento logístico de pedidos online.
+  - - **Origen de envíos online:** en los pedidos con `canal = 'online'`, la ciudad del centro asignado al ticket (`tickets.centro_id` → `centros.ciudad_id`) actúa como `ciudad_origen_id` al cruzar con `tarifas_envio`. La matriz `tarifas_envio` incluye también rutas locales (`ciudad_origen_id = ciudad_destino_id`) para entregas dentro de la misma ciudad.
+- **Criterio de ingresos y margen según estado del envío:** los pedidos con `envios.estado = 'fallido'` no computan como venta neta (reembolsados), pero su `coste_envio` sí cuenta como pérdida logística asumida por la tienda. Los pedidos `'en_tramite'` y `'enviado'` se excluyen del margen realizado o se muestran aparte como ventas en curso.
 
 ## Decisiones de diseño clave
 
@@ -203,6 +205,6 @@ psql -d centro_mascotas_v2 -f v2/01_schema.sql
 ```
 ## Uso de IA
 
-Se ha utilizado IA como apoyo para generar los datos ficticios de prueba (`02_seed.sql`), revisar el formato Markdown, corregir erratas y validar el diseño y las consultas.
+Se ha utilizado IA como apoyo para diseñar el script reproducible de datos ficticios (`v2/generate_seed.py`, que genera `v2/02_seed.sql`), revisar el formato Markdown, corregir erratas y validar el diseño y las consultas.
 
 Para probar la versión anterior por separado, usa una base de datos distinta (`centro_mascotas`) siguiendo las instrucciones de [`v1/README.md`](v1/README.md).
