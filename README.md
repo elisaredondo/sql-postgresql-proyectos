@@ -4,15 +4,17 @@ Portfolio en PostgreSQL con proyectos propios ejecutables y apuntes prácticos d
 
 ## Proyectos propios (`proyectos-propios/`)
 
-### Centro de Mascotas (`centro-mascotas/`) *(en desarrollo)*
-Base de datos relacional para una cadena de centros de mascotas con tienda, peluquería y veterinario (14 tablas normalizadas: ubicación, clientes/mascotas, catálogo, stock por centro, citas y facturación mixta).
+### Centro de Mascotas (`centro-mascotas/`) *(en desarrollo — V2)*
+Base de datos relacional en **PostgreSQL 18** para una cadena de centros de mascotas con tienda (física y online), peluquería y veterinario. La versión actual (`v2/`, **16 tablas**) incorpora costes históricos, canal de venta, matriz de tarifas de envío y seguimiento logístico, y sirve además como **fuente de datos y validación SQL** para el dashboard interactivo del repositorio [`power-bi-proyectos`](<https://github.com/elisaredondo/power-bi-proyectos>). La versión inicial de 14 tablas se conserva congelada en `v1/`.
 
-*Scripts ejecutables en orden: `01_schema.sql` → `02_seed.sql` → `03_queries.sql`.*
+*Scripts ejecutables de la V2: `01_schema.sql` → (`generar_seed.py` →) `02_seed.sql` → `03_queries.sql`.*
 
-- `README.md` — Planteamiento, decisiones de diseño y diagrama E-R en Mermaid.
-- `01_schema.sql` — Esquema DDL con claves primarias/foráneas, restricciones (`CHECK`, `UNIQUE`) e índices únicos parciales.
-- `02_seed.sql` *(pendiente)* — Datos de prueba del dominio (incluyendo mascotas mestizas y tickets mixtos).
-- `03_queries.sql` *(pendiente)* — Consultas de negocio sobre stock, disponibilidad de citas y facturación.
+- `README.md` — Planteamiento, evolución V1 → V2, decisiones de diseño, diagrama E-R en Mermaid y relación con Power BI.
+- `v1/` — Esquema inicial congelado de 14 tablas y su documentación histórica.
+- `v2/01_schema.sql` — Esquema DDL de 16 tablas con claves primarias/foráneas, restricciones (`CHECK`, `UNIQUE`), costes, canales, `tarifas_envio` y `envios`.
+- `v2/generar_seed.py` — Script reproducible en Python (solo librería estándar, `seed = 42`) que genera 3 años de histórico con estacionalidad y anomalías de negocio.
+- `v2/02_seed.sql` — Datos históricos cargados (ventas físicas y online, citas, envíos y tarifas entre ciudades).
+- `v2/03_queries.sql` *(en curso)* — Comprobaciones de integridad y análisis de ventas/estacionalidad; pendiente ampliar con rentabilidad neta y logística de envíos para contrastar las medidas DAX en Power BI.
 
 ## Apuntes de formación (`apuntes-curso/`)
 
@@ -30,13 +32,14 @@ Caso práctico de una librería online desarrollado en *Aprende SQL y Bases de D
 
 ## Stack tecnológico
 
-- **Motor y entorno:** PostgreSQL, pgAdmin 4, CLI (`psql`)
-- **Lenguajes y librerías:** SQL, PL/pgSQL, Python (`psycopg` 3)
+- **Motor y entorno:** PostgreSQL 18, pgAdmin 4, CLI (`psql`)
+- **Lenguajes y librerías:** SQL, PL/pgSQL, Python (`psycopg` 3 y librería estándar para generación reproducible de datos)
+- **Visualización conectada:** Power BI Desktop (ver [`power-bi-proyectos`](<URL-de-tu-repo-power-bi>))
 - **Control de versiones:** Git, GitHub
 
 ## Contexto
 
-- **Proyectos propios:** Diseños desarrollados a partir de requisitos de negocio (modelado E-R, normalización y scripts ejecutables).
+- **Proyectos propios:** Diseños desarrollados a partir de requisitos de negocio (modelado E-R, normalización, datos sintéticos reproducibles y scripts ejecutables conectados con análisis en Power BI).
 - **Apuntes del curso:** Código comentado y consultas practicadas de forma incremental a partir de *Aprende SQL y Bases de Datos desde Cero con PostgreSQL y MySQL* (Udemy).
 
-*Se ha utilizado IA como apoyo de revisión (formato Markdown, erratas, legibilidad y validación del diseño).*
+*Se ha utilizado IA como apoyo de revisión (formato Markdown, erratas, legibilidad, validación del diseño y generación del script reproducible de datos ficticios).*
