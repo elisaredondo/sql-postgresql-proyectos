@@ -73,15 +73,21 @@ WHERE c.estado != 'completada';
 -- Mostramos mes, total de tickets, ingresos netos, ticket medio y % de tickets online.
 SELECT
     DATE_TRUNC('month', t.fecha)::date AS mes,
-    COUNT(DISTINCT t.id) as total_tickets,
-    ROUND(SUM(dt.cantidad * dt.precio_unitario),2) as ingresos_netos,
+    COUNT(DISTINCT t.id) AS total_tickets,
+    ROUND(SUM(dt.cantidad * dt.precio_unitario), 2) AS ingresos_netos,
     ROUND(
-        SUM(dt.cantidad * dt.precio_unitario) / COUNT (DISTINCT t.id),2) as ticket_medio,
-
-   ROUND(100.0 * COUNT(DISTINCT t.id) FILTER (WHERE t.canal = 'online') / COUNT(DISTINCT t.id), 1) as pct_tickets_online
-FROM tickets as t
-JOIN detalle_ticket as dt on dt.ticket_id = t.id
-LEFT JOIN envios as e on e.ticket_id = t.id
+        SUM(dt.cantidad * dt.precio_unitario) / COUNT(DISTINCT t.id), 2
+    ) AS ticket_medio,
+    ROUND(
+        100.0 * COUNT(DISTINCT t.id) FILTER (WHERE t.canal = 'online') / COUNT(DISTINCT t.id), 1
+    ) AS pct_tickets_online
+FROM tickets AS t
+JOIN detalle_ticket AS dt ON dt.ticket_id = t.id
+LEFT JOIN envios AS e ON e.ticket_id = t.id
+WHERE t.canal = 'tienda'
+   OR e.estado = 'recibido'
+GROUP BY mes
+ORDER BY mes;
 -- Resultado: 36 filas (dic-2026 parcial hasta el día 20); 5.856 tickets y 278.911,90 € totales.
 
 
@@ -103,6 +109,7 @@ GROUP BY mes, tp.nombre
 ORDER BY mes, ingresos DESC;
 -- Resultado: 72 filas
 
+
 -- 2.3 Comparativa anual por canal y tipo de línea (Producto vs. Servicio)
 -- Desglosamos unidades e ingresos por año, canal y si la línea es producto o cita.
 SELECT
@@ -121,4 +128,4 @@ WHERE t.canal = 'tienda'
    OR e.estado = 'recibido'
 GROUP BY anio, t.canal, tipo_linea
 ORDER BY anio, t.canal, tipo_linea;
--- Resultado: 9 ilas 
+-- Resultado: 9 filas
